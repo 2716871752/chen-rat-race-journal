@@ -1,0 +1,78 @@
+@import url("fonts.css");
+:root {
+  color-scheme: light;
+  font-family: Inter, "Journal Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.75;
+  color: #080808;
+  background: white;
+  --mint: #ecfdfd;
+  --sky: #e1f5fd;
+  --lilac: #e5e8f8;
+  --rose: #f5e5f3;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: white url("paper-wide.webp") top center / 100% auto no-repeat;
+}
+@media (max-width: 767px) {
+  body { background-image: url("paper-tall.webp"); }
+}
+a:focus-visible { outline: 2px solid #005fcc; outline-offset: 3px; }
+.question-page { display: flex; flex-direction: column; }
+.question-page main { flex: 1; display: grid; place-items: center; }
+.question-sheet { width: min(100%, 52.5rem); padding: 0 1rem; margin: auto; }
+.question-head { margin: 0 0 2rem; text-align: center; }
+.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(85%, 425px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+.cover picture, .cover img { display: block; width: 100%; height: 100%; }
+.cover picture { position: relative; }
+.aroma { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.aroma path { transform-box: fill-box; transform-origin: 55% 100%; animation: drift 2.6s ease-in-out infinite alternate; }
+.aroma .far { animation-delay: -2.3s; animation-duration: 2.1s; }
+.aroma .fine { animation-delay: -.9s; animation-duration: 2.8s; }
+@keyframes drift {
+  from { transform: translateY(2px) rotate(-3deg) scaleX(.94); opacity: .7; }
+  to { transform: translateY(-3px) rotate(3deg) scaleX(1.08); opacity: .96; }
+}
+.question-head h1 { font-size: 2rem; line-height: 1.75; margin: 0; font-weight: 700; }
+.question-head p { font-size: .95rem; color: #555; margin: .75rem 0 0; }
+.choice-grid { display: grid; gap: 1rem; }
+.choice-grid a {
+  color: #121212; text-decoration: none; font-size: 1.25rem; line-height: 1.4;
+  text-align: center; border-radius: 50px; padding: 10px 18px;
+  background: var(--mint); box-shadow: 0 4px 10px rgb(0 0 0 / 10%);
+  transition: box-shadow .2s ease;
+}
+.choice-grid a:nth-child(2) { background: var(--sky); }
+.choice-grid a:nth-child(3) { background: var(--lilac); }
+.choice-grid a:hover { box-shadow: 0 4px 8px rgb(0 0 0 / 15%); }
+.choice-grid a:active { box-shadow: 0 1px 2px rgb(0 0 0 / 10%); }
+@media (min-width: 600px) { .choice-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+.site-foot { padding: 4rem 1rem 3rem; text-align: center; color: #555; }
+.site-foot .seal {
+  width: clamp(78px, 8vw, 113px); height: clamp(27px, 2.9vw, 41px);
+  display: flex; justify-content: center; align-items: center; position: relative;
+  color: #898982; border: 1px solid #c5c5c0; border-radius: 6px 8px 5px 7px;
+  font: 400 clamp(17px, 1.9vw, 26px)/1 "STSong", "Songti SC", serif;
+  letter-spacing: .02em; margin: 0 auto clamp(10px, .85vw, 13px); text-decoration: none;
+  transform: rotate(-.65deg);
+}
+.seal::after {
+  content: 'CHEN STUDIO'; position: absolute; bottom: -10px; color: #aaa;
+  font: 6px/1.2 system-ui, sans-serif; letter-spacing: .14em;
+}
+.site-foot p { margin: 0; }
+.site-foot p:first-of-type { font-size: 1.1rem; font-weight: 500; color: #666; }
+.site-foot p + p { margin: 1.5rem 0; }
+@media (prefers-reduced-motion: reduce) {
+  .aroma path { animation: none; }
+  .choice-grid a { transition: none; }
+}
