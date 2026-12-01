@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在内卷手记里，给刚刚读到的那段话写一页自己的回应。">
+  <title>读后手记 · 内卷手记</title>
+  <link rel="icon" href="../assets/paw.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../assets/journal.css">
+  <script src="../assets/journal.js" defer></script>
+</head>
+<body class="journal-page">
+  <nav class="journal-nav" aria-label="站点导航">
+    <a href="../rat-race/rat-race-qqq/"><span aria-hidden="true">←</span> 回到选题</a>
+    <a href="https://2716871752.github.io/chen-design-archive/">Chen Studio <span aria-hidden="true">↗</span></a>
+  </nav>
+  <main class="journal-spread">
+    <div class="journal-context">
+      <p class="journal-caption" id="context-label">写在阅读之后</p>
+      <img class="journal-art" id="reading-art" alt="" width="448" height="448">
+      <noscript><img class="journal-art" src="../assets/coffee-cat-resting.webp" alt="" width="448" height="448"></noscript>
+      <div class="journal-reading">
+        <p id="reading-title">内卷手记</p>
+        <a id="reading-link" href="../rat-race/rat-race-qqq/">选一篇来读 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <section class="journal-paper" aria-labelledby="journal-title">
+      <h1 id="journal-title">读后手记</h1>
+      <p class="journal-prompt" id="writing-prompt">读到哪一句时，你停了一下？把那句话和当时想到的事记下来。</p>
+      <label class="journal-sr" for="journal-text">我的手记</label>
+      <textarea id="journal-text" rows="6" spellcheck="false" autocomplete="off" placeholder="从一句话开始……" aria-describedby="writing-prompt local-note" disabled></textarea>
+      <p class="journal-local" id="local-note">点保存后，这篇手记只留在当前浏览器。</p>
+      <noscript><p>请开启 JavaScript 以在此浏览器写下和保存手记。</p></noscript>
+      <div class="journal-actions">
+        <button type="button" id="save-note" class="journal-save" disabled>保存手记</button>
+        <button type="button" id="ask-delete" class="journal-delete" hidden>删除手记</button>
+      </div>
+      <div id="delete-panel" class="journal-confirm" role="group" aria-labelledby="delete-question" hidden>
+        <p id="delete-question">删除本篇手记？此页的文字也会一并清空。</p>
+        <div>
+          <button type="button" id="keep-note">保留手记</button>
+          <button type="button" id="delete-note">确认删除</button>
+        </div>
+      </div>
+      <p class="journal-status" id="journal-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    </section>
+  </main>
+  <footer class="site-foot journal-foot">
+    <a class="seal" href="../" aria-label="内卷手记首页">内卷手记</a>
+    <a href="../privacy/">隐私政策</a>
+  </footer>
+</body>
+</html>
